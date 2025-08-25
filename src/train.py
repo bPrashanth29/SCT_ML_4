@@ -7,7 +7,7 @@ from data.dataset_loader import HandGestureDataset
 from models.gesture_model import SimpleCNN
 
 def main():
-    dataset_path = "../dataset/Sign-Language-Digits-Dataset-master/"
+    dataset_path = "/Users/prashanthbunkar/Desktop/SkillCraft/hand-gesture-recognition/dataset/Sign-Language-Digits-Dataset-master"
     transform = transforms.Compose([
         transforms.ToPILImage(),
         transforms.Resize((224, 224)),
