@@ -6,23 +6,27 @@ This project implements a hand gesture recognition model that can accurately ide
 
 ```
 hand-gesture-recognition
+├── dataset
+│   └── Sign-Language-Digits-Dataset-master
+│       ├── 0
+│       ├── 1
+│       ├── ...
+│       └── 9
 ├── src
 │   ├── data
 │   │   └── dataset_loader.py
 │   ├── models
 │   │   └── gesture_model.py
-│   ├── utils
-│   │   └── preprocessing.py
 │   ├── train.py
 │   ├── evaluate.py
-│   └── predict.py
+│   └── webcam_predict.py
 ├── requirements.txt
 └── README.md
 ```
 
 ## Installation
 
-To set up the project, clone the repository and install the required dependencies:
+Clone the repository and install the required dependencies:
 
 ```bash
 git clone <repository-url>
@@ -30,28 +34,41 @@ cd hand-gesture-recognition
 pip install -r requirements.txt
 ```
 
+## Dataset
+
+This project uses the [Sign Language Digits Dataset](https://github.com/ardamavi/Sign-Language-Digits-Dataset).  
+To download and set up the dataset automatically, run:
+
+```bash
+python src/download_dataset.py
+```
+
+After downloading, ensure your dataset structure is as shown above, with digit folders (`0`, `1`, ..., `9`) inside `Sign-Language-Digits-Dataset-master`.
+
 ## Usage
 
-1. **Loading the Dataset**: Use the `DatasetLoader` class from `src/data/dataset_loader.py` to load and preprocess your dataset.
-
-2. **Training the Model**: Run the training script to train the gesture recognition model:
+1. **Training the Model**  
+   Train the gesture recognition model:
    ```bash
    python src/train.py
    ```
 
-3. **Evaluating the Model**: After training, evaluate the model's performance using:
+2. **Evaluating the Model**  
+   Evaluate the model's performance:
    ```bash
    python src/evaluate.py
    ```
 
-4. **Making Predictions**: To make predictions on new images or video data, use the prediction script:
+3. **Real-Time Prediction with Webcam**  
+   Predict hand gestures in real time using your webcam:
    ```bash
-   python src/predict.py
+   python src/webcam_predict.py
    ```
+   > **Note:** On macOS, you may need to run this from Terminal.app and grant camera permissions.
 
 ## Model Architecture
 
-The `GestureModel` class in `src/models/gesture_model.py` defines the architecture of the gesture recognition model. It includes methods for building and training the model.
+The model is defined in `src/models/gesture_model.py` as a simple CNN using PyTorch.
 
 ## Contributing
 
